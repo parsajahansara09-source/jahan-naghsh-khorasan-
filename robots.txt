@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://parsajahansara09-source.github.io/jahan-naghsh-khorasan-/sitemap.xml
