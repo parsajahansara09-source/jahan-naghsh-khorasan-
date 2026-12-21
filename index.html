@@ -83,6 +83,24 @@ footer{background:#030303;color:#d4d4d4;border-top:1px solid #302819}
 }
 </script>
 
+<style id="service-details-style">
+/* پنجره توضیحات خدمات */
+.service{cursor:pointer;position:relative}
+.service:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.service-more{display:inline-block;margin-top:13px;color:var(--gold);font-weight:800;font-size:.86rem}
+.service-dialog{width:min(680px,92vw);max-height:88vh;overflow:auto;background:#171717;color:#f5f5f5;border:1px solid #6b5524;border-radius:20px;padding:0;box-shadow:0 25px 90px #000b}
+.service-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.dialog-inner{padding:22px}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog-close{border:1px solid #66552b;background:#242019;color:#f5d875;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.dialog-picture{margin:16px 0;padding:26px 15px;min-height:145px;border:1px dashed #8a7135;border-radius:15px;background:linear-gradient(135deg,#242019,#101010);display:grid;place-items:center;text-align:center;color:#f5d875}
+.dialog-picture span{display:block;color:#c5c5c5;font-size:.82rem;margin-top:5px}
+.dialog-inner h3{color:#f5d875;margin:15px 0 5px;font-size:1rem}
+.dialog-inner p,.dialog-inner li{color:#e2e2e2;font-size:.92rem}
+.dialog-inner ul{padding-right:22px;margin:5px 0}
+.dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:680px){.dialog-inner{padding:16px}.service-dialog{max-height:90vh}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container"><span>خدمات نقشه‌برداری و امور ثبتی در مشهد</span><span class="top-extra">پاسخ‌گویی: <a href="tel:09159159270" class="ltr">0915 915 9270</a></span></div></div>
@@ -123,4 +141,31 @@ footer{background:#030303;color:#d4d4d4;border-top:1px solid #302819}
 </main>
 <footer><div class="container">© تمامی حقوق برای <strong>شرکت جهان نقش خراسان</strong> محفوظ است.</div></footer>
 <div class="mobile-call"><a class="btn" href="tel:09159159270">☎ تماس با جهان نقش خراسان</a></div>
+
+<script>
+(function(){
+const details=[
+{title:"برداشت و پیاده‌سازی",desc:"در برداشت، موقعیت و اندازه عوارض موجود در زمین یا پروژه اندازه‌گیری و ثبت می‌شود. در پیاده‌سازی، نقاط و خطوطی که در نقشه مشخص شده‌اند با اندازه‌گیری دقیق روی زمین علامت‌گذاری می‌شوند.",use:"برای تهیه نقشه وضع موجود، اجرای نقشه‌های طراحی، مشخص‌کردن محل نقاط و کنترل ابعاد پروژه.",steps:["بررسی هدف پروژه و نقشه‌ها یا اطلاعات اولیه","بازدید از محل و اندازه‌گیری نقاط موردنیاز","پردازش داده‌ها و تهیه خروجی یا علامت‌گذاری نقاط در محل"],docs:"آدرس یا موقعیت پروژه، نقشه یا فایل طراحی در صورت وجود و توضیح محدوده موردنظر."},
+{title:"تفکیک اراضی",desc:"تفکیک یعنی تقسیم یک زمین به چند قطعه مشخص. ابعاد، مساحت و موقعیت قطعات در نقشه نمایش داده می‌شود؛ تأیید نهایی و امکان اجرای تفکیک به ضوابط و مراجع قانونی مربوط بستگی دارد.",use:"برای بررسی و آماده‌سازی نقشه تقسیم زمین و پیگیری مراحل اداری مرتبط.",steps:["بررسی سند و اطلاعات ثبتی زمین","برداشت ابعاد و حدود زمین در صورت نیاز","تهیه نقشه پیشنهادی قطعات و بررسی ضوابط مربوط"],docs:"سند یا مدارک مالکیت، پلاک ثبتی در صورت اطلاع، آدرس زمین و هر نقشه قبلی."},
+{title:"نقشه‌برداری توپوگرافی",desc:"در نقشه‌برداری توپوگرافی، پستی‌وبلندی زمین و عوارضی مانند ساختمان، دیوار، راه، درخت و جوی ثبت می‌شود تا شکل و وضعیت زمین روی نقشه مشخص شود.",use:"برای طراحی ساختمان و محوطه، راه‌سازی، محاسبات عمرانی و شناخت شیب و ارتفاع زمین.",steps:["تعیین محدوده و مقیاس موردنیاز","اندازه‌گیری نقاط ارتفاعی و عوارض زمین","ترسیم نقشه و نمایش خطوط تراز و جزئیات"],docs:"موقعیت و محدوده زمین، هدف استفاده از نقشه و مقیاس یا فرمت موردنیاز در صورت مشخص بودن."},
+{title:"حجم عملیات خاک‌برداری و خاک‌ریزی",desc:"با مقایسه سطح فعلی زمین با سطح طراحی‌شده یا مقایسه برداشت‌های قبل و بعد از عملیات، مقدار تقریبی خاک‌برداری یا خاک‌ریزی محاسبه می‌شود.",use:"برای برآورد مقدار عملیات خاکی، کنترل پیشرفت پروژه و محاسبات پیمانکاری.",steps:["برداشت ارتفاع و وضعیت فعلی زمین","دریافت نقشه یا ترازهای طرح","محاسبه اختلاف سطح و حجم خاک‌برداری یا خاک‌ریزی"],docs:"محدوده پروژه، نقشه یا تراز طرح در صورت وجود و اطلاعات برداشت قبل یا بعد از عملیات."},
+{title:"تهیه نقشه UTM",desc:"نقشه UTM موقعیت ملک را با مختصات مشخص روی زمین نشان می‌دهد و معمولاً حدود، ابعاد و مساحت برداشت‌شده را نیز نمایش می‌دهد. نوع نقشه و روش برداشت باید با هدف پرونده و درخواست مرجع مربوط هماهنگ باشد.",use:"برای ارائه موقعیت و ابعاد ملک در برخی پرونده‌های ثبتی، ملکی و اداری.",steps:["بررسی مدارک و مشخص‌کردن محدوده ملک","برداشت مختصات و گوشه‌های ملک در محل با تجهیزات مناسب","تهیه نقشه و درج اطلاعات و مشخصات لازم"],docs:"آدرس یا لوکیشن ملک، سند یا مدارک موجود، پلاک ثبتی در صورت دسترسی و نام مالک مطابق مدارک."},
+{title:"پیاده‌کردن نقشه‌های ثبتی",desc:"در این خدمت، حدود یا نقاط درج‌شده در نقشه ثبتی با استفاده از اطلاعات و مختصات نقشه در محل زمین پیدا و مشخص می‌شوند. دقت کار به کیفیت نقشه و اطلاعات مبنا وابسته است.",use:"برای تطبیق نقشه با وضعیت زمین و مشخص‌کردن نقاط و حدود موردنظر در محل.",steps:["بررسی نقشه ثبتی و مختصات قابل استفاده","کنترل اطلاعات و شناسایی نقاط مبنا","انتقال نقاط به زمین و علامت‌گذاری در صورت امکان"],docs:"نقشه ثبتی یا فایل مختصات، مدارک ملک و نشانی دقیق محل."},
+{title:"دریافت سند مالکیت",desc:"این خدمت مربوط به راهنمایی و پیگیری نقشه‌برداری و مدارک فنی موردنیاز برای پرونده سند است. صدور سند در اختیار مرجع قانونی مربوط است و به بررسی پرونده و شرایط ملک بستگی دارد.",use:"برای آشنایی با مدارک و مراحل فنی و ثبتی لازم جهت تشکیل یا تکمیل پرونده.",steps:["بررسی اولیه مدارک و وضعیت ملک","مشخص‌کردن نقشه‌ها و مستندات موردنیاز","آماده‌سازی موارد فنی و راهنمایی درباره ادامه فرایند اداری"],docs:"مدارک هویتی و مالکیت موجود، نشانی ملک، سوابق یا نقشه‌های قبلی؛ فهرست قطعی پس از بررسی پرونده اعلام می‌شود."},
+{title:"پروانه و پایان‌کار ساختمانی",desc:"پروانه ساختمان مجوز شروع عملیات ساختمانی طبق ضوابط است و پایان‌کار پس از بررسی وضعیت اجرای ساختمان و طی مراحل مربوط صادر می‌شود. خدمات این بخش شامل راهنمایی و امور فنی و نقشه‌برداری مرتبط است.",use:"برای آگاهی از مدارک و نقشه‌های موردنیاز در مراحل دریافت پروانه یا پایان‌کار.",steps:["بررسی موقعیت ملک و مدارک موجود","مشخص‌کردن نقشه‌برداری یا مستندات موردنیاز","آماده‌سازی موارد فنی و پیگیری از مسیر مرجع مربوط"],docs:"مدارک مالکیت، نشانی و مشخصات ملک، نقشه‌های موجود و مدارک ساختمانی در صورت وجود."},
+{title:"اجاره دستگاه‌های نقشه‌برداری",desc:"امکان هماهنگی برای اجاره تجهیزات نقشه‌برداری متناسب با نوع پروژه و نیاز اجرایی بررسی می‌شود. موجودی دستگاه، مدت اجاره و شرایط اپراتور باید پیش از تحویل هماهنگ شود.",use:"برای پروژه‌هایی که به تجهیزات نقشه‌برداری در بازه زمانی مشخص نیاز دارند.",steps:["اعلام نوع پروژه و دستگاه موردنیاز","هماهنگی درباره مدت اجاره و نیاز به اپراتور","توافق درباره شرایط تحویل و استفاده از دستگاه"],docs:"نوع دستگاه موردنیاز، محل پروژه، مدت استفاده و اینکه دستگاه با اپراتور لازم است یا بدون اپراتور."},
+{title:"سامانه کاتب",desc:"سامانه کاتب در ارتباط با خدمات و فرایندهای ثبتی و اسناد رسمی است. نوع خدمت قابل ارائه به درخواست شما و امکانات فعال سامانه در زمان مراجعه بستگی دارد.",use:"برای دریافت راهنمایی درباره ثبت درخواست یا پیگیری امور مرتبط با خدمات ثبتی در سامانه.",steps:["مشخص‌کردن نوع درخواست و وضعیت پرونده","بررسی اطلاعات و مدارک لازم","راهنمایی برای انجام مراحل مربوط در مسیر رسمی"],docs:"نوع درخواست، اطلاعات پرونده و مدارک مرتبط. اطلاعات ورود و رمزهای شخصی را در اختیار دیگران قرار ندهید."},
+{title:"سامانه ادعا",desc:"ثبت ادعا مربوط به اعلام و ثبت درخواست یا ادعای اشخاص درباره ملک در چارچوب فرایند قانونی مربوط است. ثبت اطلاعات به‌تنهایی به معنی تأیید مالکیت یا صدور سند نیست.",use:"برای آشنایی با مراحل ثبت ادعا و آماده‌سازی اطلاعات و مدارک مرتبط.",steps:["بررسی موضوع ادعا و وضعیت ملک","مرتب‌کردن اطلاعات و مدارک پشتیبان","راهنمایی برای ثبت یا پیگیری از مسیر رسمی"],docs:"مدارک هویتی، مدارک و مستندات مربوط به ملک، نشانی و اطلاعات ثبتی در صورت وجود."},
+{title:"قانون تعیین تکلیف",desc:"این قانون در شرایط مشخص، مسیر رسیدگی به برخی وضعیت‌های ثبتی املاک فاقد سند رسمی را فراهم می‌کند. واجد شرایط بودن ملک باید توسط مرجع صالح و بر اساس مدارک و ضوابط بررسی شود.",use:"برای بررسی اولیه اینکه پرونده ممکن است در چارچوب قانون قابل پیگیری باشد یا خیر و شناخت مدارک فنی موردنیاز.",steps:["بررسی وضعیت ملک و مدارک موجود","بررسی نیاز به نقشه‌برداری و مستندات فنی","آماده‌سازی مدارک و راهنمایی درباره ثبت درخواست در مرجع مربوط"],docs:"مدارک هویتی و مالکیت یا تصرف، نشانی ملک، سوابق ثبتی و نقشه‌ها یا مدارک قبلی در صورت وجود."}
+];
+const dialog=document.createElement("dialog");dialog.className="service-dialog";dialog.setAttribute("aria-label","توضیحات خدمت");
+dialog.innerHTML='<div class="dialog-inner"><div class="dialog-top"><strong id="serviceDialogTitle"></strong><button class="dialog-close" type="button" aria-label="بستن">بستن ✕</button></div><div class="dialog-picture">⌖<div>تصویر نمونه این خدمت به‌زودی اضافه می‌شود<span>در حال حاضر توضیحات و مراحل انجام کار را بخوانید.</span></div></div><div id="serviceDialogBody"></div><div class="dialog-actions"><a class="btn" href="tel:09159159270">تماس برای این خدمت</a><a class="btn-outline" href="https://wa.me/989159159270" target="_blank" rel="noopener noreferrer">پرسش در واتساپ</a></div></div>';
+document.body.appendChild(dialog);
+dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+function openService(i){const d=details[i];if(!d)return;dialog.querySelector("#serviceDialogTitle").textContent=d.title;const body=dialog.querySelector("#serviceDialogBody");body.replaceChildren();function section(title,content){const h=document.createElement("h3");h.textContent=title;body.appendChild(h);if(Array.isArray(content)){const ul=document.createElement("ul");content.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});body.appendChild(ul)}else{const p=document.createElement("p");p.textContent=content;body.appendChild(p)}}section("این خدمت چیست؟",d.desc);section("چه کاربردی دارد؟",d.use);section("مراحل انجام کار",d.steps);section("چه اطلاعات یا مدارکی لازم است؟",d.docs);const note=document.createElement("p");note.textContent="توجه: مدارک، هزینه، زمان و امکان انجام کار پس از بررسی شرایط ملک و نوع درخواست مشخص می‌شود.";body.appendChild(note);dialog.showModal()}
+document.querySelectorAll(".service").forEach((card,i)=>{card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-haspopup","dialog");const more=document.createElement("span");more.className="service-more";more.textContent="مشاهده توضیحات و مراحل ←";card.appendChild(more);card.addEventListener("click",()=>openService(i));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openService(i)}})});
+})();
+</script>
+
 </body></html>
