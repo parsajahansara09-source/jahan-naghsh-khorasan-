@@ -237,7 +237,7 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
  0 0 17px rgba(226,184,75,.14)!important;
  text-shadow:0 1px 0 #fff0b8,0 2px 0 #9c7525,0 4px 5px rgba(0,0,0,.85);
  transform:translateZ(0);
- animation:service-icon-float 3.8s ease-in-out infinite;
+ animation:service-icon-float 3.8s ease-in-out infinite,service-icon-spin 9s linear infinite;\n transform-style:preserve-3d;
  transition:transform .35s ease,box-shadow .35s ease,filter .35s ease;
 }
 .service-icon:before{
@@ -259,12 +259,12 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
  0 6px 0 #74551c,0 13px 22px rgba(0,0,0,.65),0 0 25px rgba(239,199,83,.32)!important;
  filter:brightness(1.12);
 }
-@keyframes service-icon-float{
+@keyframes service-icon-spin{from{rotate:y 0deg}to{rotate:y 360deg}}\n@keyframes service-icon-float{
  0%,100%{transform:translateY(0) rotateX(0deg)}
  50%{transform:translateY(-4px) rotateX(5deg)}
 }
 @media(prefers-reduced-motion:reduce){
- .service-icon,.service:nth-child(3n+2) .service-icon,.service:nth-child(3n) .service-icon{animation:none!important;transition:none!important}
+ .service-icon,.service:nth-child(3n+2) .service-icon,.service:nth-child(3n) .service-icon{animation:none!important;transition:none!important;rotate:none!important}
 }
 </style>
 </head>
