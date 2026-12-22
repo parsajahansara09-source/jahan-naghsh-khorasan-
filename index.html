@@ -301,4 +301,72 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
 <footer><div class="container">© تمامی حقوق برای <strong>شرکت جهان نقش خراسان</strong> محفوظ است.</div></footer>
 <div class="mobile-call"><a class="btn" href="tel:09159159270">☎ تماس با جهان نقش خراسان</a></div>
 
+
+<style id="cinematic-gold-background">
+#cinematic-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
+body>*:not(#cinematic-bg){position:relative;z-index:1}
+body:before,body:after{z-index:0}
+@media(max-width:680px){#cinematic-bg{opacity:.72}}
+@media(prefers-reduced-motion:reduce){#cinematic-bg{display:none}}
+</style>
+<canvas id="cinematic-bg" aria-hidden="true"></canvas>
+<script>
+(()=> {
+ const canvas=document.getElementById('cinematic-bg');
+ if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ let w=0,h=0,dpr=1,t=0,raf=0,particles=[];
+ const mobile=()=>window.innerWidth<700;
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,mobile()?1.15:1.5);
+  w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=mobile()?34:72;particles=Array.from({length:count},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.7,v:.12+Math.random()*.38,a:.2+Math.random()*.58,p:Math.random()*6.28}));
+ }
+ function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(210,160,50,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+ function draw(){
+  t+=.006;ctx.clearRect(0,0,w,h);
+  glow(w*.16+Math.sin(t)*w*.04,h*.22,Math.min(w,h)*.42,'rgba(220,169,55,.10)');
+  glow(w*.83+Math.cos(t*.8)*w*.035,h*.72,Math.min(w,h)*.38,'rgba(240,194,75,.085)');
+  // Flowing metallic-gold ribbons
+  for(let k=0;k<3;k++){
+   const base=h*(.68+k*.075),amp=Math.min(48,w*.075);
+   ctx.beginPath();
+   for(let x=-30;x<=w+30;x+=8){
+    const y=base+Math.sin(x*.009+t*1.25+k*1.35)*amp+Math.sin(x*.018-t*.8+k)*amp*.25;
+    if(x===-30)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }
+   ctx.lineWidth=k===0?2.1:1;ctx.strokeStyle=k===0?'rgba(246,205,94,.32)':'rgba(207,157,48,.15)';
+   ctx.shadowBlur=k===0?15:7;ctx.shadowColor='rgba(232,183,63,.42)';ctx.stroke();ctx.shadowBlur=0;
+  }
+  // Floating particles and faint connections
+  for(const p of particles){
+   p.y-=p.v;if(p.y<-8){p.y=h+8;p.x=Math.random()*w}
+   const pulse=.55+.45*Math.sin(t*2+p.p);
+   ctx.fillStyle='rgba(255,218,125,'+(p.a*pulse)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   if(p.r>1.5)glow(p.x,p.y,9,'rgba(231,184,75,.08)');
+  }
+  // A subtle three-dimensional wireframe globe in the upper-right field
+  const radius=Math.min(w,h)*(mobile()?.155:.19),cx=w*(mobile()?.82:.79),cy=h*.27;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.55)*.12);
+  const fade=ctx.createRadialGradient(-radius*.25,-radius*.3,2,0,0,radius*1.2);
+  fade.addColorStop(0,'rgba(255,222,137,.09)');fade.addColorStop(1,'rgba(205,151,43,0)');
+  ctx.fillStyle=fade;ctx.beginPath();ctx.arc(0,0,radius*1.18,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(238,193,85,.27)';ctx.lineWidth=1;
+  for(let i=-2;i<=2;i++){
+   const rx=radius*Math.sqrt(1-(i*.32)**2);
+   ctx.beginPath();ctx.ellipse(0,0,rx,radius*.98,0,0,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.ellipse(0,0,radius,radius*.98,i*.28,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.strokeStyle='rgba(255,218,126,.5)';ctx.stroke();
+  // moving longitude highlight
+  ctx.beginPath();ctx.ellipse(0,0,radius*.38,radius*.99,t*.65,0,Math.PI*2);ctx.strokeStyle='rgba(255,224,145,.48)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.restore();
+  raf=requestAnimationFrame(draw);
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
+ window.addEventListener('resize',resize,{passive:true});resize();draw();
+})();
+</script>
+
 </body></html>
