@@ -222,6 +222,51 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
 @media(prefers-reduced-motion:reduce){#cinematic-bg{display:none!important}}
 </style>
 
+
+<style id="service-icons-3d-motion">
+/* 3D gold service icons with subtle floating motion */
+.service-icon{
+ position:relative;isolation:isolate;overflow:visible;
+ background:linear-gradient(145deg,#66501f 0%,#302411 48%,#17130b 100%)!important;
+ color:#ffe7a0!important;
+ border:1px solid #c39a3c!important;
+ border-radius:17px!important;
+ box-shadow:inset 0 2px 3px rgba(255,244,198,.34),
+ inset 0 -5px 9px rgba(0,0,0,.62),
+ 0 4px 0 #74551c,0 8px 15px rgba(0,0,0,.58),
+ 0 0 17px rgba(226,184,75,.14)!important;
+ text-shadow:0 1px 0 #fff0b8,0 2px 0 #9c7525,0 4px 5px rgba(0,0,0,.85);
+ transform:translateZ(0);
+ animation:service-icon-float 3.8s ease-in-out infinite;
+ transition:transform .35s ease,box-shadow .35s ease,filter .35s ease;
+}
+.service-icon:before{
+ content:"";position:absolute;inset:4px;border-radius:12px;z-index:-1;
+ border:1px solid rgba(255,225,147,.18);
+ box-shadow:inset 0 0 12px rgba(255,220,130,.08);
+ pointer-events:none;
+}
+.service-icon:after{
+ content:"";position:absolute;left:12%;right:12%;top:3px;height:35%;
+ border-radius:50%;background:linear-gradient(180deg,rgba(255,246,210,.23),transparent);
+ filter:blur(3px);pointer-events:none;
+}
+.service:nth-child(3n+2) .service-icon{animation-delay:-1.2s}
+.service:nth-child(3n) .service-icon{animation-delay:-2.4s}
+.service:hover .service-icon{
+ transform:perspective(500px) rotateX(12deg) rotateY(-12deg) translateY(-4px) scale(1.08);
+ box-shadow:inset 0 2px 4px rgba(255,244,198,.42),inset 0 -5px 9px rgba(0,0,0,.55),
+ 0 6px 0 #74551c,0 13px 22px rgba(0,0,0,.65),0 0 25px rgba(239,199,83,.32)!important;
+ filter:brightness(1.12);
+}
+@keyframes service-icon-float{
+ 0%,100%{transform:translateY(0) rotateX(0deg)}
+ 50%{transform:translateY(-4px) rotateX(5deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .service-icon,.service:nth-child(3n+2) .service-icon,.service:nth-child(3n) .service-icon{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container"><span>خدمات نقشه‌برداری و امور ثبتی در مشهد</span><span class="top-extra">پاسخ‌گویی: <a href="tel:09159159270" class="ltr">0915 915 9270</a></span></div></div>
