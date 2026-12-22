@@ -224,47 +224,41 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
 
 
 <style id="service-icons-3d-motion">
-/* 3D gold service icons with subtle floating motion */
+/* 3D gold icon tiles stay still; only the symbol inside rotates */
 .service-icon{
  position:relative;isolation:isolate;overflow:visible;
  background:linear-gradient(145deg,#66501f 0%,#302411 48%,#17130b 100%)!important;
- color:#ffe7a0!important;
- border:1px solid #c39a3c!important;
- border-radius:17px!important;
- box-shadow:inset 0 2px 3px rgba(255,244,198,.34),
- inset 0 -5px 9px rgba(0,0,0,.62),
- 0 4px 0 #74551c,0 8px 15px rgba(0,0,0,.58),
- 0 0 17px rgba(226,184,75,.14)!important;
+ color:#ffe7a0!important;border:1px solid #c39a3c!important;border-radius:17px!important;
+ box-shadow:inset 0 2px 3px rgba(255,244,198,.34),inset 0 -5px 9px rgba(0,0,0,.62),
+ 0 4px 0 #74551c,0 8px 15px rgba(0,0,0,.58),0 0 17px rgba(226,184,75,.14)!important;
  text-shadow:0 1px 0 #fff0b8,0 2px 0 #9c7525,0 4px 5px rgba(0,0,0,.85);
- transform:translateZ(0);
- animation:service-icon-float 3.8s ease-in-out infinite,service-icon-spin 9s linear infinite;\n transform-style:preserve-3d;
+ animation:service-icon-float 3.8s ease-in-out infinite;
  transition:transform .35s ease,box-shadow .35s ease,filter .35s ease;
 }
 .service-icon:before{
  content:"";position:absolute;inset:4px;border-radius:12px;z-index:-1;
- border:1px solid rgba(255,225,147,.18);
- box-shadow:inset 0 0 12px rgba(255,220,130,.08);
- pointer-events:none;
+ border:1px solid rgba(255,225,147,.18);box-shadow:inset 0 0 12px rgba(255,220,130,.08);pointer-events:none;
 }
 .service-icon:after{
- content:"";position:absolute;left:12%;right:12%;top:3px;height:35%;
- border-radius:50%;background:linear-gradient(180deg,rgba(255,246,210,.23),transparent);
- filter:blur(3px);pointer-events:none;
+ content:"";position:absolute;left:12%;right:12%;top:3px;height:35%;border-radius:50%;
+ background:linear-gradient(180deg,rgba(255,246,210,.23),transparent);filter:blur(3px);pointer-events:none;
 }
-.service:nth-child(3n+2) .service-icon{animation-delay:-1.2s}
-.service:nth-child(3n) .service-icon{animation-delay:-2.4s}
+.service-icon .service-glyph{
+ display:inline-block;transform-style:preserve-3d;backface-visibility:visible;
+ animation:service-glyph-spin 7s linear infinite;
+}
+.service:nth-child(3n+2) .service-icon .service-glyph{animation-delay:-2.2s}
+.service:nth-child(3n) .service-icon .service-glyph{animation-delay:-4.4s}
 .service:hover .service-icon{
- transform:perspective(500px) rotateX(12deg) rotateY(-12deg) translateY(-4px) scale(1.08);
+ transform:translateY(-4px) scale(1.06);
  box-shadow:inset 0 2px 4px rgba(255,244,198,.42),inset 0 -5px 9px rgba(0,0,0,.55),
  0 6px 0 #74551c,0 13px 22px rgba(0,0,0,.65),0 0 25px rgba(239,199,83,.32)!important;
  filter:brightness(1.12);
 }
-@keyframes service-icon-spin{from{rotate:y 0deg}to{rotate:y 360deg}}\n@keyframes service-icon-float{
- 0%,100%{transform:translateY(0) rotateX(0deg)}
- 50%{transform:translateY(-4px) rotateX(5deg)}
-}
+@keyframes service-glyph-spin{from{transform:perspective(220px) rotateY(0deg)}to{transform:perspective(220px) rotateY(360deg)}}
+@keyframes service-icon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){
- .service-icon,.service:nth-child(3n+2) .service-icon,.service:nth-child(3n) .service-icon{animation:none!important;transition:none!important;rotate:none!important}
+ .service-icon,.service-icon .service-glyph{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -282,18 +276,18 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
 </div></section>
 <section class="section services" id="services"><div class="container"><div class="section-head"><div class="eyebrow">خدمات ما</div><h2>خدمات جهان نقش خراسان</h2><p>برای آگاهی از شرایط، مدارک موردنیاز و روند انجام هر خدمت با شرکت تماس بگیرید.</p></div>
 <div class="service-grid">
-<a class="service" href="services/survey-stakeout.html"><div class="service-icon">⌖</div><h3>برداشت و پیاده‌سازی</h3><p>برداشت عوارض و جزئیات زمین و پیاده‌سازی نقاط و طرح‌ها در محل پروژه.</p></a>
-<a class="service" href="services/land-subdivision.html"><div class="service-icon">▱</div><h3>تفکیک اراضی</h3><p>تهیه نقشه‌ها و انجام امور نقشه‌برداری مرتبط با تفکیک اراضی.</p></a>
-<a class="service" href="services/topographic-survey.html"><div class="service-icon">⌁</div><h3>نقشه‌برداری توپوگرافی</h3><p>برداشت و تهیه نقشه توپوگرافی از وضعیت و عوارض طبیعی و مصنوعی زمین.</p></a>
-<a class="service" href="services/earthwork-volume.html"><div class="service-icon">▤</div><h3>حجم عملیات خاک‌برداری</h3><p>محاسبه و برآورد حجم عملیات خاک‌برداری و خاک‌ریزی بر اساس برداشت‌های نقشه‌برداری.</p></a>
-<a class="service" href="services/utm-map.html"><div class="service-icon">◎</div><h3>تهیه نقشه UTM</h3><p>تهیه نقشه UTM با استفاده از GPS و پهپاد، متناسب با مشخصات و نیاز پروژه.</p></a>
-<a class="service" href="services/cadastral-stakeout.html"><div class="service-icon">⌖</div><h3>پیاده‌کردن نقشه‌های ثبتی</h3><p>انتقال و پیاده‌سازی اطلاعات و حدود نقشه‌های ثبتی در محل زمین.</p></a>
-<a class="service" href="services/property-title.html"><div class="service-icon">▣</div><h3>دریافت سند مالکیت</h3><p>راهنمایی و پیگیری امور و مدارک مرتبط با درخواست سند مالکیت.</p></a>
-<a class="service" href="services/building-permit-completion.html"><div class="service-icon">⌂</div><h3>پروانه و پایان‌کار ساختمانی</h3><p>راهنمایی و پیگیری امور مرتبط با دریافت پروانه و پایان‌کار ساختمانی.</p></a>
-<a class="service" href="services/survey-equipment-rental.html"><div class="service-icon">⚙</div><h3>اجاره دستگاه‌های نقشه‌برداری</h3><p>اجاره تجهیزات نقشه‌برداری با اپراتور یا بدون اپراتور، متناسب با نیاز پروژه.</p></a>
-<a class="service" href="services/kateb-system.html"><div class="service-icon">▦</div><h3>سامانه کاتب</h3><p>راهنمایی و ارائه خدمات مرتبط با ثبت‌نام و استفاده از سامانه کاتب.</p></a>
-<a class="service" href="services/claim-registration.html"><div class="service-icon">✎</div><h3>سامانه ادعا</h3><p>راهنمایی و پیگیری مراحل ثبت ادعا و امور مرتبط در سامانه مربوطه.</p></a>
-<a class="service" href="services/determining-status-law.html"><div class="service-icon">⌂</div><h3>قانون تعیین تکلیف</h3><p>خدمات و راهنمایی در امور مرتبط با قانون تعیین تکلیف وضعیت ثبتی اراضی و ساختمان‌های فاقد سند رسمی.</p></a>
+<a class="service" href="services/survey-stakeout.html"><div class="service-icon"><span class="service-glyph">⌖</span></div><h3>برداشت و پیاده‌سازی</h3><p>برداشت عوارض و جزئیات زمین و پیاده‌سازی نقاط و طرح‌ها در محل پروژه.</p></a>
+<a class="service" href="services/land-subdivision.html"><div class="service-icon"><span class="service-glyph">▱</span></div><h3>تفکیک اراضی</h3><p>تهیه نقشه‌ها و انجام امور نقشه‌برداری مرتبط با تفکیک اراضی.</p></a>
+<a class="service" href="services/topographic-survey.html"><div class="service-icon"><span class="service-glyph">⌁</span></div><h3>نقشه‌برداری توپوگرافی</h3><p>برداشت و تهیه نقشه توپوگرافی از وضعیت و عوارض طبیعی و مصنوعی زمین.</p></a>
+<a class="service" href="services/earthwork-volume.html"><div class="service-icon"><span class="service-glyph">▤</span></div><h3>حجم عملیات خاک‌برداری</h3><p>محاسبه و برآورد حجم عملیات خاک‌برداری و خاک‌ریزی بر اساس برداشت‌های نقشه‌برداری.</p></a>
+<a class="service" href="services/utm-map.html"><div class="service-icon"><span class="service-glyph">◎</span></div><h3>تهیه نقشه UTM</h3><p>تهیه نقشه UTM با استفاده از GPS و پهپاد، متناسب با مشخصات و نیاز پروژه.</p></a>
+<a class="service" href="services/cadastral-stakeout.html"><div class="service-icon"><span class="service-glyph">⌖</span></div><h3>پیاده‌کردن نقشه‌های ثبتی</h3><p>انتقال و پیاده‌سازی اطلاعات و حدود نقشه‌های ثبتی در محل زمین.</p></a>
+<a class="service" href="services/property-title.html"><div class="service-icon"><span class="service-glyph">▣</span></div><h3>دریافت سند مالکیت</h3><p>راهنمایی و پیگیری امور و مدارک مرتبط با درخواست سند مالکیت.</p></a>
+<a class="service" href="services/building-permit-completion.html"><div class="service-icon"><span class="service-glyph">⌂</span></div><h3>پروانه و پایان‌کار ساختمانی</h3><p>راهنمایی و پیگیری امور مرتبط با دریافت پروانه و پایان‌کار ساختمانی.</p></a>
+<a class="service" href="services/survey-equipment-rental.html"><div class="service-icon"><span class="service-glyph">⚙</span></div><h3>اجاره دستگاه‌های نقشه‌برداری</h3><p>اجاره تجهیزات نقشه‌برداری با اپراتور یا بدون اپراتور، متناسب با نیاز پروژه.</p></a>
+<a class="service" href="services/kateb-system.html"><div class="service-icon"><span class="service-glyph">▦</span></div><h3>سامانه کاتب</h3><p>راهنمایی و ارائه خدمات مرتبط با ثبت‌نام و استفاده از سامانه کاتب.</p></a>
+<a class="service" href="services/claim-registration.html"><div class="service-icon"><span class="service-glyph">✎</span></div><h3>سامانه ادعا</h3><p>راهنمایی و پیگیری مراحل ثبت ادعا و امور مرتبط در سامانه مربوطه.</p></a>
+<a class="service" href="services/determining-status-law.html"><div class="service-icon"><span class="service-glyph">⌂</span></div><h3>قانون تعیین تکلیف</h3><p>خدمات و راهنمایی در امور مرتبط با قانون تعیین تکلیف وضعیت ثبتی اراضی و ساختمان‌های فاقد سند رسمی.</p></a>
 </div></div></section>
 <section class="section" id="about"><div class="container about-grid"><div class="about-panel"><h3>جهان نقش خراسان</h3><p>همراه شما در مسیر خدمات نقشه‌برداری و امور ثبتی و ملکی.</p><div class="check"><b>✓</b><span>پاسخ‌گویی و راهنمایی درباره خدمات</span></div><div class="check"><b>✓</b><span>بررسی اولیه درخواست و مدارک موردنیاز</span></div><div class="check"><b>✓</b><span>ارائه اطلاعات درباره روند انجام امور</span></div></div><div class="about-copy"><div class="eyebrow">درباره شرکت</div><h2>همراه شما در امور نقشه‌برداری و ثبتی</h2><p>شرکت جهان نقش خراسان در مشهد آماده پاسخ‌گویی به متقاضیان خدمات نقشه‌برداری، خدمات مرتبط با سامانه کاتب، سامانه ادعا و امور مربوط به قانون تعیین تکلیف است.</p><p>برای اطلاع از جزئیات هر خدمت، شرایط پرونده و مدارک لازم، با کارشناسان شرکت تماس بگیرید.</p></div></div></section>
 <section class="section contact" id="contact"><div class="container"><div class="section-head"><div class="eyebrow">ارتباط با ما</div><h2>برای دریافت راهنمایی تماس بگیرید</h2><p>جهان نقش خراسان | مشهد</p></div><div class="contact-grid">
