@@ -261,6 +261,33 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
  .service-icon,.service-icon .service-glyph{animation:none!important;transition:none!important}
 }
 </style>
+
+<style id="navy-gold-fitted-company-logo">
+/* Deep navy logo frame; recolor the original dark artwork to metallic gold */
+.hero-logo{
+ background:linear-gradient(145deg,#10294a 0%,#07172d 58%,#030d1c 100%)!important;
+ border:2px solid #c9a34b!important;
+ border-radius:20px!important;
+ padding:16px!important;
+ overflow:hidden;
+ box-shadow:0 14px 34px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,220,130,.18),inset 0 0 28px rgba(73,119,174,.14)!important;
+}
+.hero-logo img{
+ display:block;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:250px!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ filter:invert(1) sepia(1) saturate(4.2) hue-rotate(3deg) brightness(1.08) contrast(1.08);
+ mix-blend-mode:screen;
+}
+@media(max-width:680px){
+ .hero-logo{min-height:190px;padding:12px!important}
+ .hero-logo img{max-height:190px!important}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container"><span>خدمات نقشه‌برداری و امور ثبتی در مشهد</span><span class="top-extra">پاسخ‌گویی: <a href="tel:09159159270" class="ltr">0915 915 9270</a></span></div></div>
