@@ -210,54 +210,16 @@ header{background:rgba(5,5,5,.96);border-bottom:1px solid rgba(238,197,75,.55);b
 
 
 <style id="animated-black-gold-atmosphere">
-/* Full-page animated atmosphere: subtle gold particles and surveying contours */
+/* Clean matte-black background: remove moving waves, grids and particle layers */
 body{position:relative;background:#080808!important;isolation:isolate}
-body:before,body:after{content:"";position:fixed;inset:-12%;pointer-events:none;z-index:0}
-body:before{
- background:
-  radial-gradient(ellipse at 18% 22%,rgba(224,184,63,.15),transparent 25%),
-  radial-gradient(ellipse at 82% 68%,rgba(224,184,63,.11),transparent 27%),
-  radial-gradient(circle at 50% 50%,transparent 0 23%,rgba(224,184,63,.055) 23.15%,transparent 23.45% 31%,rgba(224,184,63,.04) 31.15%,transparent 31.45%),
-  repeating-linear-gradient(0deg,rgba(228,194,103,.045) 0 1px,transparent 1px 58px),
-  repeating-linear-gradient(90deg,rgba(228,194,103,.045) 0 1px,transparent 1px 58px);
- background-size:100% 100%,100% 100%,100% 100%,58px 58px,58px 58px;
- opacity:.7;animation:gold-survey-drift 34s ease-in-out infinite alternate
-}
-body:after{
- background:
-  radial-gradient(circle,rgba(255,224,132,.8) 0 1px,transparent 1.8px),
-  radial-gradient(circle,rgba(225,183,65,.58) 0 1.2px,transparent 2px),
-  radial-gradient(circle,rgba(255,239,185,.42) 0 1px,transparent 1.7px);
- background-size:173px 191px,251px 227px,317px 283px;
- background-position:12px 25px,84px 112px,160px 46px;
- opacity:.28;animation:gold-particles-float 48s linear infinite
-}
+body:before,body:after{content:none!important;display:none!important}
 body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relative;z-index:1}
-.topbar,header,footer{background-color:rgba(5,5,5,.88)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.hero{background:
- radial-gradient(ellipse at 78% 24%,rgba(224,184,63,.16),transparent 34%),
- linear-gradient(125deg,rgba(5,5,5,.88),rgba(20,18,12,.78),rgba(5,5,5,.9))!important}
-.hero:before{opacity:.13;background-size:54px 54px;animation:hero-grid-slide 28s linear infinite}
-.services,.contact{background:rgba(13,13,13,.72)!important;backdrop-filter:blur(2px)}
-.about-panel,.hero-panel,.service,.contact-card,.map-card{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-@keyframes gold-survey-drift{
- 0%{transform:translate3d(-1.5%,0,0) scale(1);background-position:0 0,0 0,0 0,0 0,0 0}
- 50%{transform:translate3d(1%,1%,0) scale(1.025);background-position:3% 2%, -2% 3%, 2% -2%,24px 18px,-18px 24px}
- 100%{transform:translate3d(0,-1.5%,0) scale(1.04);background-position:-2% 3%,3% -2%,-2% 2%,48px 36px,-36px 48px}
-}
-@keyframes gold-particles-float{
- from{transform:translate3d(0,0,0)}
- to{transform:translate3d(-90px,-130px,0)}
-}
-@keyframes hero-grid-slide{from{background-position:0 0}to{background-position:54px 54px}}
-@media(max-width:680px){
- body:before{opacity:.48;background-size:100% 100%,100% 100%,100% 100%,46px 46px,46px 46px}
- body:after{opacity:.17;background-size:211px 233px,283px 257px,347px 311px}
- .hero:before{animation-duration:42s}
-}
-@media(prefers-reduced-motion:reduce){
- body:before,body:after,.hero:before{animation:none!important}
-}
+.topbar,header,footer{background-color:rgba(5,5,5,.92)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero{background:radial-gradient(ellipse at 82% 25%,rgba(224,184,63,.10),transparent 34%),linear-gradient(125deg,rgba(5,5,5,.94),rgba(17,15,10,.88),rgba(5,5,5,.96))!important}
+.hero:before,.hero:after{animation:none!important;opacity:0!important}
+.services,.contact{background:rgba(13,13,13,.82)!important}
+.about-panel,.hero-panel,.service,.contact-card,.map-card{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+@media(prefers-reduced-motion:reduce){#cinematic-bg{display:none!important}}
 </style>
 
 </head>
@@ -303,36 +265,51 @@ body>.topbar,body>header,body>main,body>footer,body>.mobile-call{position:relati
 
 
 <style id="cinematic-gold-background">
-#cinematic-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
+#cinematic-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
 body>*:not(#cinematic-bg){position:relative;z-index:1}
-body:before,body:after{z-index:0}
-@media(max-width:680px){#cinematic-bg{opacity:.72}}
+@media(max-width:680px){#cinematic-bg{opacity:.82}}
 @media(prefers-reduced-motion:reduce){#cinematic-bg{display:none}}
 </style>
 <canvas id="cinematic-bg" aria-hidden="true"></canvas>
 <script>
 (()=> {
  const c=document.getElementById('cinematic-bg');if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const x=c.getContext('2d',{alpha:true});let w=0,h=0,d=1,raf=0,t=0,ps=[],paused=false;
+ const x=c.getContext('2d',{alpha:true});let w=0,h=0,d=1,raf=0,t=0;
  const mob=()=>innerWidth<700;
- function size(){d=Math.min(devicePixelRatio||1,mob()?.8:1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);ps=Array.from({length:mob()?12:28},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.1,v:.12+Math.random()*.2,a:.2+Math.random()*.35}));}
- function frame(){if(document.hidden)return;t+=.003;x.clearRect(0,0,w,h);
- // Soft gold glow, without expensive layered gradients
- x.fillStyle='rgba(215,166,55,.025)';x.beginPath();x.ellipse(w*.2,h*.25,w*.22,h*.18,0,0,7);x.fill();
- // Two restrained flowing gold curves
- for(let k=0;k<2;k++){x.beginPath();for(let px=0;px<=w;px+=18){let py=h*(.77+k*.045)+Math.sin(px*.006+t+k)*Math.min(22,w*.035);if(px===0)x.moveTo(px,py);else x.lineTo(px,py);}x.strokeStyle=k?'rgba(220,177,75,.12)':'rgba(242,202,99,.23)';x.lineWidth=k?1:1.5;x.stroke();}
- // Small particle field
- for(const p of ps){p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w;}x.fillStyle='rgba(255,218,130,'+p.a+')';x.fillRect(p.x,p.y,p.r,p.r);}
- // Simple rotating wireframe globe: fewer paths, no per-particle gradients
- const r=Math.min(w,h)*(mob()?.105:.14),cx=w*(mob()?.84:.8),cy=h*.24;
- x.save();x.translate(cx,cy);x.rotate(Math.sin(t*.5)*.08);x.strokeStyle='rgba(235,192,87,.25)';x.lineWidth=1;
- x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.ellipse(0,0,r*.42,r,0,0,Math.PI*2);x.ellipse(0,0,r,r*.42,0,0,Math.PI*2);x.stroke();x.restore();
- raf=requestAnimationFrame(frame);}
+ function size(){d=Math.min(devicePixelRatio||1,mob()?.8:1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);}
+ function frame(){
+  if(document.hidden)return;t+=.006;x.clearRect(0,0,w,h);
+  const r=Math.min(w,h)*(mob()?.14:.18),cx=w*(mob()?.82:.79),cy=h*.25;
+  x.save();x.translate(cx,cy);
+  const glow=x.createRadialGradient(0,0,r*.35,0,0,r*1.35);
+  glow.addColorStop(0,'rgba(226,184,75,.12)');glow.addColorStop(.7,'rgba(190,145,48,.035)');glow.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=glow;x.beginPath();x.arc(0,0,r*1.35,0,Math.PI*2);x.fill();
+  x.rotate(Math.sin(t*.42)*.045);
+  x.strokeStyle='rgba(239,199,91,.58)';x.lineWidth=1.15;
+  x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();
+  // Detailed longitude curves, slowly rotating around the globe
+  for(let i=0;i<9;i++){
+   const phase=t*.42+i*Math.PI/9;
+   x.beginPath();x.ellipse(0,0,Math.abs(Math.cos(phase))*r,r,0,0,Math.PI*2);
+   x.strokeStyle='rgba(226,183,76,'+(0.17+Math.abs(Math.cos(phase))*.19)+')';x.lineWidth=.85;x.stroke();
+  }
+  // Latitude rings
+  for(let j=-3;j<=3;j++){
+   const yy=j*.235;
+   const hh=r*Math.sqrt(1-yy*yy);
+   x.beginPath();x.ellipse(0,yy*r,r,hh*.24,0,0,Math.PI*2);
+   x.strokeStyle='rgba(235,194,88,.25)';x.lineWidth=.8;x.stroke();
+  }
+  // Fine orbital accents and locator points
+  x.setLineDash([2,7]);x.beginPath();x.arc(0,0,r*1.13,-.7,1.9);x.strokeStyle='rgba(255,218,125,.42)';x.lineWidth=.9;x.stroke();x.setLineDash([]);
+  for(let i=0;i<4;i++){const a=t*.22+i*Math.PI/2,px=Math.cos(a)*r*1.13,py=Math.sin(a)*r*1.13;x.beginPath();x.arc(px,py,2,0,Math.PI*2);x.fillStyle='rgba(255,224,145,.8)';x.fill();}
+  x.restore();
+  raf=requestAnimationFrame(frame);
+ }
  function run(){if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);}
  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
  document.addEventListener('visibilitychange',()=>document.hidden?stop():run());
- window.addEventListener('resize',()=>{size();}, {passive:true});
- size();run();
+ window.addEventListener('resize',size,{passive:true});size();run();
 })();
 </script>
 
