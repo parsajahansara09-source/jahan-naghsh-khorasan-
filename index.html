@@ -278,31 +278,61 @@ body>*:not(#cinematic-bg){position:relative;z-index:1}
  const mob=()=>innerWidth<700;
  function size(){d=Math.min(devicePixelRatio||1,mob()?.8:1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);}
  function frame(){
-  if(document.hidden)return;t+=.006;x.clearRect(0,0,w,h);
-  const r=Math.min(w,h)*(mob()?.14:.18),cx=w*(mob()?.82:.79),cy=h*.25;
-  x.save();x.translate(cx,cy);
-  const glow=x.createRadialGradient(0,0,r*.35,0,0,r*1.35);
-  glow.addColorStop(0,'rgba(226,184,75,.12)');glow.addColorStop(.7,'rgba(190,145,48,.035)');glow.addColorStop(1,'rgba(0,0,0,0)');
-  x.fillStyle=glow;x.beginPath();x.arc(0,0,r*1.35,0,Math.PI*2);x.fill();
-  x.rotate(Math.sin(t*.42)*.045);
-  x.strokeStyle='rgba(239,199,91,.58)';x.lineWidth=1.15;
-  x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke();
-  // Detailed longitude curves, slowly rotating around the globe
-  for(let i=0;i<9;i++){
-   const phase=t*.42+i*Math.PI/9;
-   x.beginPath();x.ellipse(0,0,Math.abs(Math.cos(phase))*r,r,0,0,Math.PI*2);
-   x.strokeStyle='rgba(226,183,76,'+(0.17+Math.abs(Math.cos(phase))*.19)+')';x.lineWidth=.85;x.stroke();
+  if(document.hidden)return;t+=.0045;x.clearRect(0,0,w,h);
+  const r=Math.min(w,h)*(mob()?.215:.235),cx=w*(mob()?.79:.79),cy=h*.25;
+  x.save();x.translate(cx,cy);x.rotate(Math.sin(t*.35)*.035);
+  // Deep navy sphere with a restrained golden rim
+  const sphere=x.createRadialGradient(-r*.34,-r*.38,r*.08,0,0,r*1.12);
+  sphere.addColorStop(0,'rgba(39,66,111,.98)');
+  sphere.addColorStop(.48,'rgba(17,35,68,.98)');
+  sphere.addColorStop(.82,'rgba(8,20,43,.99)');
+  sphere.addColorStop(1,'rgba(3,10,25,.99)');
+  x.fillStyle=sphere;x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.fill();
+  x.save();x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.clip();
+  // Subtle navy-blue geographic grid
+  x.strokeStyle='rgba(104,145,202,.48)';x.lineWidth=.85;
+  for(let i=-5;i<=5;i++){
+   const k=i/5;
+   x.beginPath();x.ellipse(0,0,Math.abs(k)*r,r,0,0,Math.PI*2);x.stroke();
   }
-  // Latitude rings
-  for(let j=-3;j<=3;j++){
-   const yy=j*.235;
-   const hh=r*Math.sqrt(1-yy*yy);
-   x.beginPath();x.ellipse(0,yy*r,r,hh*.24,0,0,Math.PI*2);
-   x.strokeStyle='rgba(235,194,88,.25)';x.lineWidth=.8;x.stroke();
+  for(let j=-4;j<=4;j++){
+   const yy=j*.22,hh=r*Math.sqrt(1-yy*yy);
+   x.beginPath();x.ellipse(0,yy*r,r,hh*.24,0,0,Math.PI*2);x.stroke();
   }
-  // Fine orbital accents and locator points
-  x.setLineDash([2,7]);x.beginPath();x.arc(0,0,r*1.13,-.7,1.9);x.strokeStyle='rgba(255,218,125,.42)';x.lineWidth=.9;x.stroke();x.setLineDash([]);
-  for(let i=0;i<4;i++){const a=t*.22+i*Math.PI/2,px=Math.cos(a)*r*1.13,py=Math.sin(a)*r*1.13;x.beginPath();x.arc(px,py,2,0,Math.PI*2);x.fillStyle='rgba(255,224,145,.8)';x.fill();}
+  // Network of linked survey points across the sphere
+  const pts=[];
+  for(let row=0;row<7;row++){
+   const lat=-.82+row*.273, count=Math.max(5,Math.round(10*Math.cos(lat)));
+   for(let col=0;col<count;col++){
+    const lon=(col/count)*Math.PI*2+t*.12+(row%2)*.12;
+    const px=Math.cos(lat)*Math.cos(lon)*r*.91;
+    const py=Math.sin(lat)*r*.91;
+    const front=Math.sin(lon+t*.12);
+    if(front>-.28)pts.push({x:px,y:py,front});
+   }
+  }
+  x.lineWidth=.8;
+  for(let i=0;i<pts.length;i++){
+   let nearest=[];
+   for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,dist=dx*dx+dy*dy;
+    if(dist<r*r*.19)nearest.push({p:pts[j],dist});
+   }
+   nearest.sort((a,b)=>a.dist-b.dist);
+   for(const n of nearest.slice(0,2)){
+    x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(n.p.x,n.p.y);
+    x.strokeStyle='rgba(221,184,101,.36)';x.stroke();
+   }
+  }
+  for(const p of pts){
+   x.beginPath();x.arc(p.x,p.y,p.front>.45?2.2:1.45,0,Math.PI*2);
+   x.fillStyle=p.front>.45?'rgba(255,221,145,.98)':'rgba(220,184,111,.78)';x.fill();
+   if(p.front>.7){x.beginPath();x.arc(p.x,p.y,4.2,0,Math.PI*2);x.strokeStyle='rgba(255,218,132,.3)';x.lineWidth=.7;x.stroke();}
+  }
+  x.restore();
+  // Golden outer edge and orbit accent
+  x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.strokeStyle='rgba(222,181,91,.9)';x.lineWidth=1.5;x.stroke();
+  x.beginPath();x.ellipse(0,0,r*1.18,r*.34,-.28+t*.05,-.2,Math.PI*1.7);x.strokeStyle='rgba(225,190,112,.58)';x.lineWidth=1;x.stroke();
   x.restore();
   raf=requestAnimationFrame(frame);
  }
