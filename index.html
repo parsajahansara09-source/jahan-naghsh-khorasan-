@@ -312,60 +312,27 @@ body:before,body:after{z-index:0}
 <canvas id="cinematic-bg" aria-hidden="true"></canvas>
 <script>
 (()=> {
- const canvas=document.getElementById('cinematic-bg');
- if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const ctx=canvas.getContext('2d',{alpha:true});
- let w=0,h=0,dpr=1,t=0,raf=0,particles=[];
- const mobile=()=>window.innerWidth<700;
- function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,mobile()?1.15:1.5);
-  w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=mobile()?34:72;particles=Array.from({length:count},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.7,v:.12+Math.random()*.38,a:.2+Math.random()*.58,p:Math.random()*6.28}));
- }
- function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(210,160,50,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
- function draw(){
-  t+=.006;ctx.clearRect(0,0,w,h);
-  glow(w*.16+Math.sin(t)*w*.04,h*.22,Math.min(w,h)*.42,'rgba(220,169,55,.10)');
-  glow(w*.83+Math.cos(t*.8)*w*.035,h*.72,Math.min(w,h)*.38,'rgba(240,194,75,.085)');
-  // Flowing metallic-gold ribbons
-  for(let k=0;k<3;k++){
-   const base=h*(.68+k*.075),amp=Math.min(48,w*.075);
-   ctx.beginPath();
-   for(let x=-30;x<=w+30;x+=8){
-    const y=base+Math.sin(x*.009+t*1.25+k*1.35)*amp+Math.sin(x*.018-t*.8+k)*amp*.25;
-    if(x===-30)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-   }
-   ctx.lineWidth=k===0?2.1:1;ctx.strokeStyle=k===0?'rgba(246,205,94,.32)':'rgba(207,157,48,.15)';
-   ctx.shadowBlur=k===0?15:7;ctx.shadowColor='rgba(232,183,63,.42)';ctx.stroke();ctx.shadowBlur=0;
-  }
-  // Floating particles and faint connections
-  for(const p of particles){
-   p.y-=p.v;if(p.y<-8){p.y=h+8;p.x=Math.random()*w}
-   const pulse=.55+.45*Math.sin(t*2+p.p);
-   ctx.fillStyle='rgba(255,218,125,'+(p.a*pulse)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
-   if(p.r>1.5)glow(p.x,p.y,9,'rgba(231,184,75,.08)');
-  }
-  // A subtle three-dimensional wireframe globe in the upper-right field
-  const radius=Math.min(w,h)*(mobile()?.155:.19),cx=w*(mobile()?.82:.79),cy=h*.27;
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.55)*.12);
-  const fade=ctx.createRadialGradient(-radius*.25,-radius*.3,2,0,0,radius*1.2);
-  fade.addColorStop(0,'rgba(255,222,137,.09)');fade.addColorStop(1,'rgba(205,151,43,0)');
-  ctx.fillStyle=fade;ctx.beginPath();ctx.arc(0,0,radius*1.18,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='rgba(238,193,85,.27)';ctx.lineWidth=1;
-  for(let i=-2;i<=2;i++){
-   const rx=radius*Math.sqrt(1-(i*.32)**2);
-   ctx.beginPath();ctx.ellipse(0,0,rx,radius*.98,0,0,Math.PI*2);ctx.stroke();
-   ctx.beginPath();ctx.ellipse(0,0,radius,radius*.98,i*.28,0,Math.PI*2);ctx.stroke();
-  }
-  ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.strokeStyle='rgba(255,218,126,.5)';ctx.stroke();
-  // moving longitude highlight
-  ctx.beginPath();ctx.ellipse(0,0,radius*.38,radius*.99,t*.65,0,Math.PI*2);ctx.strokeStyle='rgba(255,224,145,.48)';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.restore();
-  raf=requestAnimationFrame(draw);
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
- window.addEventListener('resize',resize,{passive:true});resize();draw();
+ const c=document.getElementById('cinematic-bg');if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const x=c.getContext('2d',{alpha:true});let w=0,h=0,d=1,raf=0,t=0,ps=[],paused=false;
+ const mob=()=>innerWidth<700;
+ function size(){d=Math.min(devicePixelRatio||1,mob()?.8:1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);ps=Array.from({length:mob()?12:28},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.1,v:.12+Math.random()*.2,a:.2+Math.random()*.35}));}
+ function frame(){if(document.hidden)return;t+=.003;x.clearRect(0,0,w,h);
+ // Soft gold glow, without expensive layered gradients
+ x.fillStyle='rgba(215,166,55,.025)';x.beginPath();x.ellipse(w*.2,h*.25,w*.22,h*.18,0,0,7);x.fill();
+ // Two restrained flowing gold curves
+ for(let k=0;k<2;k++){x.beginPath();for(let px=0;px<=w;px+=18){let py=h*(.77+k*.045)+Math.sin(px*.006+t+k)*Math.min(22,w*.035);if(px===0)x.moveTo(px,py);else x.lineTo(px,py);}x.strokeStyle=k?'rgba(220,177,75,.12)':'rgba(242,202,99,.23)';x.lineWidth=k?1:1.5;x.stroke();}
+ // Small particle field
+ for(const p of ps){p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w;}x.fillStyle='rgba(255,218,130,'+p.a+')';x.fillRect(p.x,p.y,p.r,p.r);}
+ // Simple rotating wireframe globe: fewer paths, no per-particle gradients
+ const r=Math.min(w,h)*(mob()?.105:.14),cx=w*(mob()?.84:.8),cy=h*.24;
+ x.save();x.translate(cx,cy);x.rotate(Math.sin(t*.5)*.08);x.strokeStyle='rgba(235,192,87,.25)';x.lineWidth=1;
+ x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.ellipse(0,0,r*.42,r,0,0,Math.PI*2);x.ellipse(0,0,r,r*.42,0,0,Math.PI*2);x.stroke();x.restore();
+ raf=requestAnimationFrame(frame);}
+ function run(){if(!document.hidden&&!raf)raf=requestAnimationFrame(frame);}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():run());
+ window.addEventListener('resize',()=>{size();}, {passive:true});
+ size();run();
 })();
 </script>
 
