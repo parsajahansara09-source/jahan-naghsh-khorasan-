@@ -64,3 +64,45 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(27,103,170,.22),transpare
  .notebook-page-top,.notebook-page-bottom{font-size:10px}
  .notebook-controls .btn{padding:9px 11px}
 }
+
+/* Corporate desktop workspace + unmistakably larger notebook */
+@media(min-width:1000px){
+ body{background:linear-gradient(120deg,#080e19,#0a1422 52%,#0b1728);background-attachment:fixed}
+ .shell{max-width:1600px;padding:30px 38px}
+ .top{padding:16px 8px 22px;margin-bottom:26px}
+ .brand h1{font-size:21px;letter-spacing:2.6px}
+ .mark{width:52px;height:52px;border-radius:16px}
+ .layout{grid-template-columns:250px minmax(0,1fr);gap:24px}
+ .sidebar{padding:18px;border-radius:18px;top:22px}
+ .nav a{padding:15px 14px;font-size:14px;margin:5px 0}
+ .hero{margin:8px 0 25px}
+ .hero h2{font-size:31px}
+ .hero p{font-size:14px}
+ .card{padding:24px;border-radius:18px;margin-bottom:20px}
+ .cardhead h3{font-size:17px}
+ .muted{font-size:12px}
+ .two{grid-template-columns:1.15fr .85fr;gap:20px}
+ .form{gap:13px}
+ .form input,.form select{padding:14px;font-size:14px}
+ .btn{padding:12px 17px}
+ .typed-notebook{padding:28px 30px 30px}
+ .notebook-shell{max-width:1240px;width:100%;padding:28px 34px}
+ .notebook-paper{min-height:760px;padding:48px 78px 32px 88px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,#d4e2ed 48px)}
+ .notebook-paper:before{right:45px}
+ .notebook-page-top,.notebook-page-bottom{font-size:13px}
+ .note-page-title{font-size:24px;margin:28px 0 12px}
+ .note-page-text{height:570px;font-size:17px;line-height:48px}
+ .notebook-controls{gap:15px;margin-top:22px}
+ .notebook-controls .btn{padding:13px 20px;font-size:13px}
+}
+.typed-notebook .notebook-shell{max-width:1240px!important;width:100%!important;padding:clamp(14px,2.2vw,28px)!important}
+.typed-notebook .notebook-paper{width:100%!important;max-width:none!important;min-height:650px!important;padding:clamp(28px,4vw,48px) clamp(34px,5vw,78px) 28px!important;background-color:#fffefa!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,#d4e2ed 44px)!important;border:1px solid #e8e3d8!important;border-radius:5px 15px 15px 5px!important;box-shadow:inset 13px 0 22px rgba(30,48,70,.09),inset 0 0 0 1px #f4f0e7,3px 6px 15px rgba(0,0,0,.24)!important}
+.typed-notebook .notebook-paper:before{right:clamp(20px,3vw,42px)!important}
+.typed-notebook .note-page-title{font-size:22px!important;margin:24px 0 12px!important;padding:8px 0 12px!important}
+.typed-notebook .note-page-text{height:480px!important;min-height:480px!important;font-size:16px!important;line-height:44px!important}
+.typed-notebook .notebook-page-top,.typed-notebook .notebook-page-bottom{font-size:12px!important}
+@media(max-width:700px){
+ .typed-notebook .notebook-paper{min-height:530px!important;padding:24px 30px 20px 38px!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#d4e2ed 36px)!important}
+ .typed-notebook .note-page-title{font-size:18px!important;margin:17px 0 8px!important}
+ .typed-notebook .note-page-text{height:390px!important;min-height:390px!important;font-size:14px!important;line-height:36px!important}
+}
