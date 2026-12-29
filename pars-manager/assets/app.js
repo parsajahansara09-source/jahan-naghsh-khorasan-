@@ -7,7 +7,34 @@ function refresh(){stats();renderTasks('all');renderTasks('all','allTasks')}
 function setupForm(){let f=$('taskForm');if(!f)return;if($('taskDate'))$('taskDate').value=iso;f.onsubmit=e=>{e.preventDefault();let title=$('taskTitle').value.trim();if(!title)return;let a=getTasks();a.push({id:Date.now(),title,date:$('taskDate').value,time:$('taskTime').value,priority:$('taskPriority').value,kind:$('taskKind')?.value||'task',category:$('taskCategory').value,done:false});saveTasks(a);f.reset();$('taskDate').value=iso;refresh()}}
 function setupFilters(){document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTasks(b.dataset.filter,'allTasks')})}
 function setupNotify(){let b=$('notifyBtn');if(b)b.onclick=async()=>{if(!('Notification'in window)){alert('مرورگر اعلان را پشتیبانی نمی‌کند.');return}let p=await Notification.requestPermission();if(p==='granted'){new Notification('پارس منیجر',{body:'اعلان آزمایشی فعال شد.'});b.textContent='اعلان فعال است'}else alert('اجازه اعلان داده نشد.')}}
-function buildCalendar(){let box=$('calendarGrid');if(!box)return;let names=['ش','ی','د','س','چ','پ','ج'];names.forEach(n=>{let d=document.createElement('div');d.className='day head';d.textContent=n;box.append(d)});let first=new Date(today.getFullYear(),today.getMonth(),1),offset=(first.getDay()+1)%7,days=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();for(let i=0;i<offset;i++){let d=document.createElement('div');d.className='day';box.append(d)}for(let n=1;n<=days;n++){let d=document.createElement('div');d.className='day'+(n===today.getDate()?' today':'');d.textContent=fa(n);box.append(d)}}
+function buildCalendar(){
+ const box=$('calendarGrid');if(!box)return;
+ const fmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+ const parts=d=>{const o={};fmt.formatToParts(d).forEach(p=>{if(p.type!=='literal')o[p.type]=p.value});return{year:Number(o.year.replace(/\D/g,'')),month:Number(o.month.replace(/\D/g,'')),day:Number(o.day.replace(/\D/g,''))}};
+ const now=parts(new Date());let viewYear=now.year,viewMonth=now.month,selected=null;
+ const weekdays=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+ function dateFor(jy,jm,jd){const start=new Date(jy+621,0,1);for(let n=-370;n<=370;n++){const d=new Date(start);d.setDate(start.getDate()+n);const p=parts(d);if(p.year===jy&&p.month===jm&&p.day===jd)return d}return null}
+ function isoDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function render(){
+  box.innerHTML='';const first=dateFor(viewYear,viewMonth,1);if(!first)return;
+  $('jalaliMonthLabel').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(first);
+  weekdays.forEach(name=>{const el=document.createElement('div');el.className='day head';el.textContent=name;box.append(el)});
+  const offset=(first.getDay()+1)%7;for(let i=0;i<offset;i++){const blank=document.createElement('div');blank.className='day calendar-blank';box.append(blank)}
+  const tasks=getTasks();
+  for(let n=1;n<=31;n++){const date=dateFor(viewYear,viewMonth,n);if(!date)break;const p=parts(date);if(p.year!==viewYear||p.month!==viewMonth)break;
+   const iso=isoDate(date),events=tasks.filter(t=>t.date===iso),el=document.createElement('button');el.type='button';el.className='day jalali-day'+(p.year===now.year&&p.month===now.month&&p.day===now.day?' today':'')+(selected===iso?' selected':'')+(events.length?' has-events':'');
+   el.innerHTML='<span class="jalali-number">'+fa(n)+'</span>'+(events.length?'<span class="day-event-count">'+fa(events.length)+'</span>':'');el.setAttribute('aria-label',fa(n));
+   el.onclick=()=>{selected=iso;render();showSelected(date,events)};box.append(el);
+  }
+  if(!selected){selected=isoDate(new Date());if(parts(new Date()).year!==viewYear||parts(new Date()).month!==viewMonth)selected=isoDate(first)}
+  showSelected(new Date(selected+'T12:00:00'),tasks.filter(t=>t.date===selected));
+ }
+ function showSelected(date,items){const p=parts(date);$('selectedJalaliDate').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);const target=$('selectedDayTasks');target.innerHTML='';if(!items.length){target.innerHTML='<div class="empty">برای این روز برنامه‌ای ثبت نشده است.</div>';return}items.forEach(t=>{const row=document.createElement('div');row.className='item'+(t.done?' done':'');const main=document.createElement('div');main.className='itemmain';const title=document.createElement('div');title.className='itemtitle';title.textContent=t.title;const meta=document.createElement('div');meta.className='meta';meta.textContent=(t.time||'بدون ساعت')+' · '+(t.kind==='appointment'?'قرار ملاقات':'کار روزانه');main.append(title,meta);const tag=document.createElement('span');tag.className='tag '+t.priority;tag.textContent=t.done?'انجام‌شده':({high:'ضروری',medium:'مهم',low:'عادی'}[t.priority]||'');row.append(main,tag);target.append(row)})}
+ $('jalaliPrev').onclick=()=>{viewMonth--;if(viewMonth<1){viewMonth=12;viewYear--}render()};
+ $('jalaliNext').onclick=()=>{viewMonth++;if(viewMonth>12){viewMonth=1;viewYear++}render()};
+ $('jalaliToday').onclick=()=>{viewYear=now.year;viewMonth=now.month;selected=isoDate(new Date());render()};
+ render();
+}
 function reports(){let a=getTasks(),total=a.length,box=$('priorityReport');if(!box)return;box.innerHTML='';[['ضروری','high'],['مهم','medium'],['عادی','low']].forEach(([name,key])=>{let count=a.filter(t=>t.priority===key).length,p=total?Math.round(count/total*100):0,row=document.createElement('div');row.className='barrow';row.innerHTML='<span>'+name+'</span><div class="bar"><span style="width:'+p+'%"></span></div><b>'+fa(count)+'</b>';box.append(row)})}
 function goals(){let f=$('goalForm'),box=$('goalList');if(!box)return;let a=JSON.parse(localStorage.getItem('parsManagerGoals')||'[]');function draw(){box.innerHTML='';if(!a.length)box.innerHTML='<div class="empty">هنوز هدفی ثبت نشده است.</div>';a.forEach((g,i)=>{let r=document.createElement('div');r.className='item';let m=document.createElement('div');m.className='itemmain';m.textContent=g;let x=document.createElement('button');x.className='iconbtn';x.textContent='✕';x.onclick=()=>{a.splice(i,1);localStorage.setItem('parsManagerGoals',JSON.stringify(a));draw()};r.append(m,x);box.append(r)})}if(f)f.onsubmit=e=>{e.preventDefault();let v=$('goalTitle').value.trim();if(v){a.push(v);localStorage.setItem('parsManagerGoals',JSON.stringify(a));$('goalTitle').value='';draw()}};draw()}
 function backup(){let b=$('exportBtn');if(b)b.onclick=()=>{let data={tasks:getTasks(),goals:JSON.parse(localStorage.getItem('parsManagerGoals')||'[]')},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pars-manager-backup.json';a.click();URL.revokeObjectURL(a.href)}}
