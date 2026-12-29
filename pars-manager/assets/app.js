@@ -30,3 +30,32 @@ function setupHandwriting(){
  window.addEventListener('resize',()=>{const image=canvas.toDataURL();fit();const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,canvas.clientWidth,canvas.clientHeight);im.src=image});
 }
 setupHandwriting();
+
+function setupTypedNotebook(){
+ const box=$('typedNotebook');if(!box)return;
+ const KEY='parsManagerTypedNotebookV1';
+ let pages;try{pages=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){pages=null}
+ if(!Array.isArray(pages)||!pages.length)pages=[{title:'',text:''}];
+ let current=0,saveTimer;
+ const title=$('notePageTitle'),body=$('notePageText'),paper=$('notebookPaper');
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(pages));$('noteSavedStatus').textContent='ذخیره شد ✓'}catch(e){$('noteSavedStatus').textContent='فضای ذخیره‌سازی پر شده است'}}
+ function collect(){pages[current]={title:title.value,text:body.value}}
+ function draw(animate=false,direction='next'){
+  const p=pages[current];title.value=p.title||'';body.value=p.text||'';
+  $('notePageNumber').textContent='برگه '+fa(current+1)+' از '+fa(pages.length);
+  $('prevNotePage').disabled=current===0;$('nextNotePage').disabled=current===pages.length-1;
+  $('notePageDots').innerHTML=pages.map((_,i)=>'<button type="button" class="note-dot '+(i===current?'active':'')+'" aria-label="رفتن به برگه '+(i+1)+'" data-page="'+i+'"></button>').join('');
+  $('notePageDots').querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(Number(b.dataset.page),Number(b.dataset.page)>current?'next':'prev'));
+  if(animate){paper.classList.remove('flip-next','flip-prev');void paper.offsetWidth;paper.classList.add(direction==='next'?'flip-next':'flip-prev');setTimeout(()=>paper.classList.remove('flip-next','flip-prev'),420)}
+  persist();
+ }
+ function go(index,direction){if(index<0||index>=pages.length||index===current)return;collect();persist();current=index;draw(true,direction)}
+ title.addEventListener('input',()=>{collect();$('noteSavedStatus').textContent='در حال ذخیره...';clearTimeout(saveTimer);saveTimer=setTimeout(persist,250)});
+ body.addEventListener('input',()=>{collect();$('noteSavedStatus').textContent='در حال ذخیره...';clearTimeout(saveTimer);saveTimer=setTimeout(persist,250)});
+ $('prevNotePage').onclick=()=>go(current-1,'prev');
+ $('nextNotePage').onclick=()=>go(current+1,'next');
+ $('addNotePage').onclick=()=>{collect();persist();pages.push({title:'',text:''});current=pages.length-1;draw(true,'next');title.focus()};
+ $('deleteNotePage').onclick=()=>{if(pages.length===1){if(!title.value&&!body.value)return;if(!confirm('متن این برگه پاک شود؟'))return;pages[0]={title:'',text:''};}else{if(!confirm('این برگه و نوشته‌هایش حذف شود؟'))return;pages.splice(current,1);current=Math.min(current,pages.length-1)}draw(true,'prev')};
+ draw();
+}
+setupTypedNotebook();
