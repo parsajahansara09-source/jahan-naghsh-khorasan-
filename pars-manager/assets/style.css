@@ -40,3 +40,27 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(27,103,170,.22),transpare
 @keyframes pageNext{0%{transform:perspective(900px) rotateY(0);opacity:1}45%{transform:perspective(900px) rotateY(-12deg);opacity:.65}100%{transform:perspective(900px) rotateY(0);opacity:1}}
 @keyframes pagePrev{0%{transform:perspective(900px) rotateY(0);opacity:1}45%{transform:perspective(900px) rotateY(12deg);opacity:.65}100%{transform:perspective(900px) rotateY(0);opacity:1}}
 @media(max-width:600px){.notebook-shell{padding:7px}.notebook-paper{min-height:390px;padding:18px 23px 15px 32px}.note-page-text{height:260px;font-size:13px;line-height:30px}.notebook-controls{gap:6px}.notebook-controls .btn{padding:8px 10px;font-size:11px}.typed-notebook .cardhead{align-items:flex-start}}
+
+/* Premium larger notebook page */
+.typed-notebook{padding:22px 24px 24px}
+.typed-notebook .cardhead{margin-bottom:20px}
+.notebook-shell{max-width:1040px;padding:20px 24px;background:linear-gradient(145deg,#344d68 0%,#1b2e46 48%,#101d30 100%);border:1px solid #587b9d;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 22px 48px rgba(0,0,0,.38);position:relative}
+.notebook-paper{min-height:610px;padding:36px 58px 25px 68px;border-radius:4px 15px 15px 4px;background-color:#fffef9;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#d4e2ed 40px);box-shadow:inset 13px 0 22px rgba(30,48,70,.09),inset 0 0 0 1px #e9e5d9,3px 6px 15px rgba(0,0,0,.24)}
+.notebook-paper:before{right:36px;border-right:2px solid #e6a1a1}
+.notebook-page-top,.notebook-page-bottom{font-size:12px;letter-spacing:.2px}
+.note-page-title{font-size:21px;margin:22px 0 10px;padding:6px 0 10px}
+.note-page-text{height:440px;font-size:16px;line-height:40px;padding:0 5px}
+.notebook-controls{margin-top:19px;gap:12px}
+.notebook-controls .btn{padding:11px 17px;border-radius:12px}
+.note-dot{width:10px;height:10px}
+.notebook-shell:before{content:"";position:absolute;top:30px;bottom:30px;left:8px;width:7px;border-radius:8px;background:repeating-linear-gradient(to bottom,#8aa4bb 0 7px,transparent 7px 25px);opacity:.45}
+@media(max-width:600px){
+ .typed-notebook{padding:15px 12px 18px}
+ .notebook-shell{padding:10px 11px}
+ .notebook-paper{min-height:520px;padding:25px 31px 20px 39px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#d4e2ed 36px)}
+ .notebook-paper:before{right:19px}
+ .note-page-title{font-size:18px;margin:18px 0 8px}
+ .note-page-text{height:370px;font-size:14px;line-height:36px}
+ .notebook-page-top,.notebook-page-bottom{font-size:10px}
+ .notebook-controls .btn{padding:9px 11px}
+}
