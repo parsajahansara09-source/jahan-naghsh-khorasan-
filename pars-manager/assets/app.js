@@ -10,7 +10,7 @@ function setupNotify(){let b=$('notifyBtn');if(b)b.onclick=async()=>{if(!('Notif
 function buildCalendar(){
  const box=$('calendarGrid');if(!box)return;
  const fmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
- const parts=d=>{const o={};fmt.formatToParts(d).forEach(p=>{if(p.type!=='literal')o[p.type]=p.value});return{year:Number(o.year.replace(/\D/g,'')),month:Number(o.month.replace(/\D/g,'')),day:Number(o.day.replace(/\D/g,''))}};
+ const num=v=>Number(String(v).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)));const parts=d=>{const o={};fmt.formatToParts(d).forEach(p=>{if(p.type!=='literal')o[p.type]=p.value});return{year:num(o.year),month:num(o.month),day:num(o.day)}}
  const now=parts(new Date());let viewYear=now.year,viewMonth=now.month,selected=null;
  const weekdays=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
  function dateFor(jy,jm,jd){const start=new Date(jy+621,0,1);for(let n=-370;n<=370;n++){const d=new Date(start);d.setDate(start.getDate()+n);const p=parts(d);if(p.year===jy&&p.month===jm&&p.day===jd)return d}return null}
