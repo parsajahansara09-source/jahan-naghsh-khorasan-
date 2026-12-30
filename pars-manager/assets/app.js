@@ -91,3 +91,15 @@ function setupTypedNotebook(){
  draw();
 }
 setupTypedNotebook();
+
+
+function setupPhotoOCR(){
+ const input=$('ocrImage'),preview=$('ocrPreview'),start=$('ocrStart'),result=$('ocrResult'),status=$('ocrProgress');
+ if(!input||!start||!result)return;
+ let imageUrl='';
+ input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){status.textContent='لطفاً یک فایل تصویری انتخاب کن.';return}if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(file);preview.src=imageUrl;preview.hidden=false;start.disabled=false;result.value='';status.textContent='عکس آماده است؛ برای خواندن نوشته‌ها دکمه استخراج را بزن.'});
+ start.addEventListener('click',async()=>{if(!imageUrl||!window.Tesseract){status.textContent='کتابخانه تشخیص متن بارگذاری نشد؛ اتصال اینترنت را بررسی و صفحه را تازه‌سازی کن.';return}start.disabled=true;status.textContent='در حال خواندن تصویر؛ ممکن است کمی طول بکشد...';try{const worker=await Tesseract.createWorker('fas+eng',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='در حال تشخیص متن: '+Math.round((m.progress||0)*100)+'٪'}});const out=await worker.recognize(imageUrl);await worker.terminate();result.value=(out.data.text||'').trim();status.textContent=result.value?'متن استخراج شد؛ می‌توانی ویرایش، کپی یا به دفترچه اضافه کنی.':'متنی پیدا نشد؛ عکس واضح‌تر و مستقیم‌تر بگیر.'}catch(err){status.textContent='استخراج متن انجام نشد. عکس واضح‌تر انتخاب کن و دوباره تلاش کن.'}finally{start.disabled=false}});
+ $('ocrCopy')?.addEventListener('click',async()=>{if(!result.value.trim()){status.textContent='هنوز متنی برای کپی وجود ندارد.';return}try{await navigator.clipboard.writeText(result.value);status.textContent='متن کپی شد.'}catch(e){result.focus();result.select();status.textContent='متن انتخاب شد؛ گزینه کپی گوشی را بزن.'}});
+ $('ocrToNotebook')?.addEventListener('click',()=>{const text=result.value.trim();if(!text){status.textContent='ابتدا متن را از عکس استخراج کن.';return}try{const key='parsManagerTypedNotebookV1',pages=JSON.parse(localStorage.getItem(key)||'[{"title":"","text":""}]');if(!Array.isArray(pages)||!pages.length)pages.push({title:'',text:''});let page=pages[pages.length-1];if(page.title||page.text){page={title:'متن استخراج‌شده از عکس',text};pages.push(page)}else{page.title=page.title||'متن استخراج‌شده از عکس';page.text=text}localStorage.setItem(key,JSON.stringify(pages));status.textContent='متن به دفترچه اضافه شد؛ بخش دفترچه یادداشت را باز کن.';$('typedNotebook')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>location.reload(),350)}catch(e){status.textContent='ذخیره در دفترچه انجام نشد؛ فضای ذخیره‌سازی را بررسی کن.'}});
+}
+setupPhotoOCR();
