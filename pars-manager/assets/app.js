@@ -44,24 +44,7 @@ function reports(){let a=getTasks(),total=a.length,box=$('priorityReport');if(!b
 function goals(){let f=$('goalForm'),box=$('goalList');if(!box)return;let a=JSON.parse(localStorage.getItem('parsManagerGoals')||'[]');function draw(){box.innerHTML='';if(!a.length)box.innerHTML='<div class="empty">هنوز هدفی ثبت نشده است.</div>';a.forEach((g,i)=>{let r=document.createElement('div');r.className='item';let m=document.createElement('div');m.className='itemmain';m.textContent=g;let x=document.createElement('button');x.className='iconbtn';x.textContent='✕';x.onclick=()=>{a.splice(i,1);localStorage.setItem('parsManagerGoals',JSON.stringify(a));draw()};r.append(m,x);box.append(r)})}if(f)f.onsubmit=e=>{e.preventDefault();let v=$('goalTitle').value.trim();if(v){a.push(v);localStorage.setItem('parsManagerGoals',JSON.stringify(a));$('goalTitle').value='';draw()}};draw()}
 function backup(){let b=$('exportBtn');if(b)b.onclick=()=>{let data={tasks:getTasks(),goals:JSON.parse(localStorage.getItem('parsManagerGoals')||'[]')},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pars-manager-backup.json';a.click();URL.revokeObjectURL(a.href)}}
 initDate();setupForm();setupFilters();setupNotify();refresh();buildCalendar();reports();goals();backup();
-function setupHandwriting(){
- const canvas=$('handCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');let drawing=false,strokes=[],current=null;
- const saved=localStorage.getItem('parsManagerHandwriting');
- function fit(){const ratio=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=rect.width*ratio;canvas.height=rect.height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,rect.width,rect.height);if(old.width&&old.height)ctx.drawImage(old,0,0,old.width/ratio,old.height/ratio,0,0,rect.width,rect.height);else if(saved){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,rect.width,rect.height);im.src=saved}}
- function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
- function start(e){e.preventDefault();drawing=true;canvas.setPointerCapture?.(e.pointerId);current={color:$('inkColor').value,size:Number($('inkSize').value),points:[point(e)]};strokes.push(current);paintStroke(current)}
- function move(e){if(!drawing)return;e.preventDefault();const p=point(e);current.points.push(p);paintStroke(current)}
- function end(){drawing=false;current=null}
- function paintStroke(s){if(!s||!s.points.length)return;ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.size;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(s.points[0].x,s.points[0].y);if(s.points.length===1){ctx.arc(s.points[0].x,s.points[0].y,s.size/2,0,Math.PI*2);ctx.fill();return}s.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke()}
- function redraw(){const r=canvas.getBoundingClientRect();ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,r.width,r.height);strokes.forEach(paintStroke)}
- canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('pointerleave',end);
- $('clearInk')?.addEventListener('click',()=>{strokes=[];redraw();$('inkStatus').textContent='صفحه پاک شد.'});
- $('undoInk')?.addEventListener('click',()=>{strokes.pop();redraw()});
- $('saveInk')?.addEventListener('click',()=>{localStorage.setItem('parsManagerHandwriting',canvas.toDataURL('image/png'));$('inkStatus').textContent='نوشته در همین مرورگر ذخیره شد.'});
- if(saved){const im=new Image();im.onload=()=>{fit();ctx.drawImage(im,0,0,canvas.clientWidth,canvas.clientHeight)};im.src=saved}else fit();
- window.addEventListener('resize',()=>{const image=canvas.toDataURL();fit();const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,canvas.clientWidth,canvas.clientHeight);im.src=image});
-}
-setupHandwriting();
+
 
 function setupTypedNotebook(){
  const box=$('typedNotebook');if(!box)return;
