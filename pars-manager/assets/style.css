@@ -195,3 +195,7 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(27,103,170,.22),transpare
  .ocr-layout img{max-width:100%}
  .ocr-card .ocr-actions .btn{flex:1}
 }
+
+/* Place the navigation column on the physical left on desktop */
+@media(min-width:1000px){.layout{direction:ltr}.sidebar,.main{direction:rtl}}
+@media(max-width:999px){.layout{direction:rtl}}
